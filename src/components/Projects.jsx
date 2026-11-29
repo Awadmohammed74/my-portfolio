@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { SiWordpress, SiReact, SiShopify } from "react-icons/si";
-import { ArrowUpRight, BookOpenText, Building2, ShoppingCart, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpenText,
+  Building2,
+  ShoppingCart,
+  X,
+} from "lucide-react";
 
 const allProjects = {
   wordpress: [
@@ -287,6 +293,7 @@ const allProjects = {
       },
     },
   ],
+
   shopify: [
     {
       title: "Flamngoo",
@@ -312,6 +319,33 @@ const allProjects = {
           "E-commerce",
           "Custom Filters",
           "UX Optimization",
+        ],
+      },
+    },
+    {
+      title: "Golden Touch",
+      desc: "Shopify kitchenware and home appliances store in Egypt. Fully custom-coded Liquid theme with custom homepage sections, product collections, promotional offers, and custom informational pages.",
+      tags: ["Shopify", "E-commerce", "Egypt", "Custom Liquid", "Kitchenware"],
+      image: "/assets/golden-touch.png",
+      link: "https://golden-touch.shop",
+      category: "ecommerce",
+      fullDesc:
+        "Official Shopify store for Golden Touch, an Egyptian kitchenware and home appliances brand. Built with a fully customized Liquid theme using custom Liquid/HTML/CSS/JS: bespoke homepage sections, product collections, featured offers, product bundles, and fully custom-coded informational pages including About Us, Contact Us, and Store Policies.",
+      caseStudy: {
+        challenge:
+          "Client needed a premium Egyptian e-commerce store for kitchenware and home appliances with a distinctive brand identity. Key challenges included building a fully customized Shopify storefront, organizing product categories, showcasing promotional offers and bundles, and creating custom informational pages.",
+        solution:
+          "Developed a fully customized Shopify Liquid theme using custom Liquid, HTML, CSS, and JavaScript. Implemented custom homepage sections, product collections, featured deals, product bundles, new arrivals, bestsellers, customer reviews, and recipe sections. All informational pages, including About Us, Contact Us, and Store Policies, were also fully custom-coded to match the brand's visual identity.",
+        results:
+          "Delivered a complete, customized Shopify store tailored for the Egyptian market, with a branded shopping experience, organized product discovery, promotional sections, and consistent design across the storefront and informational pages.",
+        techStack: [
+          "Shopify",
+          "Custom Liquid",
+          "HTML/CSS",
+          "JavaScript",
+          "E-commerce",
+          "Custom Theme",
+          "Responsive Design",
         ],
       },
     },
@@ -407,7 +441,9 @@ export default function Projects() {
                 }}
                 className={`tab flex items-center justify-center gap-1.5 ${tab === t.id ? "is-active" : ""}`}
               >
-                 {t.icon && <t.icon className="h-3 w-3 md:h-[13px] md:w-[13px]" />}
+                {t.icon && (
+                  <t.icon className="h-3 w-3 md:h-[13px] md:w-[13px]" />
+                )}
 
                 {t.label}
                 <span className="tab-count">{allProjects[t.id].length}</span>
@@ -425,7 +461,11 @@ export default function Projects() {
           >
             {[
               { id: "corporate", label: "Corporate Sites", icon: Building2 },
-              { id: "ecommerce", label: "E-Commerce Stores", icon: ShoppingCart },
+              {
+                id: "ecommerce",
+                label: "E-Commerce Stores",
+                icon: ShoppingCart,
+              },
             ].map((f) => (
               <button
                 key={f.id}
