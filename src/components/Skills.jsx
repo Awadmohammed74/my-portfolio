@@ -252,7 +252,7 @@ export default function Skills() {
                   {category.skills.map((skill) => (
                     <li key={skill.name}>
                       <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                        <span className="text-[11.5px] font-medium leading-snug text-ink sm:text-[12.5px]">
+                        <span className="text-[12.5px] font-medium leading-snug text-ink sm:text-[13.5px]">
                           {skill.name}
                         </span>
                         <span className="shrink-0 text-[11px] font-semibold tabular-nums text-mute sm:text-xs">
