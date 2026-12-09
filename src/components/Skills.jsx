@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Boxes, Droplets, LayoutGrid, Zap } from "lucide-react";
+import { Boxes, ChevronLeft, ChevronRight, Droplets, LayoutGrid, Zap } from "lucide-react";
 import {
   SiWordpress, SiPhp, SiWoocommerce, SiHetzner, SiMake, SiZapier,
   SiReact, SiRedux, SiJavascript, SiTailwindcss, SiHtml5, SiCss, SiFigma,
@@ -96,10 +96,9 @@ const filters = [
 
 export default function Skills() {
   const [active, setActive] = useState("all");
-  // First paint keeps the per-card scroll reveal; once the user filters, cards
-  // mount plain so the grid can cross-fade them in with a light 200ms fade.
-  const [filteredOnce, setFilteredOnce] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const tabRefs = useRef([]);
+  const trackRef = useRef(null);
 
   const visible =
     active === "all"
@@ -108,7 +107,38 @@ export default function Skills() {
 
   const selectTab = (id) => {
     setActive(id);
-    setFilteredOnce(true);
+    setActiveSlide(0);
+  };
+
+  const scrollToCard = (index) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const clamped = Math.max(0, Math.min(visible.length - 1, index));
+    const card = track.children[clamped];
+    if (!card) return;
+    card.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+    setActiveSlide(clamped);
+  };
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    Array.from(track.children).forEach((child, idx) => {
+      const childCenter = child.offsetLeft + child.clientWidth / 2;
+      const dist = Math.abs(center - childCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = idx;
+      }
+    });
+    setActiveSlide(closest);
   };
 
   // Roving tab stop: arrow keys / Home / End move focus and activate the tab.
@@ -193,65 +223,118 @@ export default function Skills() {
           </div>
         </div>
 
-        <div
-          key={active}
-          className="skills-grid mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {visible.map((category, i) => (
-            <article
-              key={category.id}
-              data-reveal={filteredOnce ? undefined : true}
-              style={
-                filteredOnce
-                  ? undefined
-                  : { transitionDelay: `${(i % 3) * 80}ms` }
-              }
-              className="card flex h-full flex-col p-6"
-            >
-              <h3 className="font-display text-lg font-bold text-ink">
-                {category.title}
-              </h3>
-              <p className="mb-5 mt-1 text-xs font-medium text-mute">
-                {category.skills.length} competencies
-              </p>
+        <div data-reveal className="mt-10">
+          <div
+            key={active}
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            className={`skills-grid sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 ${visible.length > 1
+                ? "max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+                : "max-sm:grid max-sm:gap-6"
+              }`}
+          >
+            {visible.map((category) => (
+              <article
+                key={category.id}
+                className={`card flex flex-col p-6 ${visible.length > 1
+                    ? "max-sm:w-[85%] max-sm:shrink-0 max-sm:snap-center"
+                    : ""
+                  }`}
+              >
+                <h3 className="font-display text-lg font-bold text-ink">
+                  {category.title}
+                </h3>
+                <p className="mb-5 mt-1 text-xs font-medium text-mute">
+                  {category.skills.length} competencies
+                </p>
 
-              <ul className="space-y-4">
-                {category.skills.map((skill) => (
-                  <li key={skill.name}>
-                    <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                      <span className="text-sm font-medium text-ink">
-                        {skill.name}
-                      </span>
-                      <span className="text-xs font-semibold text-mute">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div
-                      className="h-1.5 overflow-hidden rounded-full bg-line"
-                      role="progressbar"
-                      aria-valuenow={skill.level}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-label={skill.name}
-                    >
+                <ul className="space-y-4">
+                  {category.skills.map((skill) => (
+                    <li key={skill.name}>
+                      <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                        <span className="text-sm font-medium text-ink">
+                          {skill.name}
+                        </span>
+                        <span className="text-xs font-semibold text-mute">
+                          {skill.level}%
+                        </span>
+                      </div>
                       <div
-                        className="h-full rounded-full bg-accent-strong"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-               <div className="mt-auto pt-5 flex flex-wrap items-center gap-2 border-t border-line">
-                 {(category.logos || []).map((Icon, idx) => (
-                   <span key={idx} className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink/5 text-ink/70">
-                     <Icon className="h-4 w-4" />
-                   </span>
-                 ))}
-               </div>
+                        className="h-1.5 overflow-hidden rounded-full bg-line"
+                        role="progressbar"
+                        aria-valuenow={skill.level}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={skill.name}
+                      >
+                        <div
+                          className="h-full rounded-full bg-accent-strong"
+                          style={{ width: `${skill.level}%` }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-5 flex flex-wrap items-center gap-2 border-t border-line">
+                  {(category.logos || []).map((Icon, idx) => (
+                    <span
+                      key={idx}
+                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink/5 text-ink/70"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
 
-            </article>
-          ))}
+          {/* Mobile slider controls */}
+          {visible.length > 1 && (
+            <div className="mt-5 flex items-center justify-between sm:hidden">
+              <div
+                className="flex items-center gap-1.5"
+                role="tablist"
+                aria-label="Skill category slides"
+              >
+                {visible.map((category, i) => (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSlide === i}
+                    aria-label={`Go to ${category.title}`}
+                    onClick={() => scrollToCard(i)}
+                    className={`h-2 rounded-full transition-all duration-300 ${activeSlide === i
+                        ? "w-6 bg-ink"
+                        : "w-2 bg-line hover:bg-accent-strong/60"
+                      }`}
+                  />
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous skill category"
+                  onClick={() => scrollToCard(activeSlide - 1)}
+                  disabled={activeSlide === 0}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next skill category"
+                  onClick={() => scrollToCard(activeSlide + 1)}
+                  disabled={activeSlide === visible.length - 1}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink disabled:opacity-40"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
