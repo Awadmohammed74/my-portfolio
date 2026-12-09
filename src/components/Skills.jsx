@@ -236,26 +236,26 @@ export default function Skills() {
             {visible.map((category) => (
               <article
                 key={category.id}
-                className={`card flex flex-col p-6 ${visible.length > 1
-                    ? "max-sm:w-[85%] max-sm:shrink-0 max-sm:snap-center"
+                className={`card flex flex-col p-5 sm:p-6 ${visible.length > 1
+                    ? "max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-center"
                     : ""
                   }`}
               >
                 <h3 className="font-display text-lg font-bold text-ink">
                   {category.title}
                 </h3>
-                <p className="mb-5 mt-1 text-xs font-medium text-mute">
+                <p className="mb-4 mt-1 text-xs font-medium text-mute sm:mb-5">
                   {category.skills.length} competencies
                 </p>
 
-                <ul className="space-y-4">
+                <ul className="space-y-3 sm:space-y-3.5">
                   {category.skills.map((skill) => (
                     <li key={skill.name}>
-                      <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                        <span className="text-sm font-medium text-ink">
+                      <div className="mb-1.5 flex items-baseline justify-between gap-2">
+                        <span className="text-[11.5px] font-medium leading-snug text-ink sm:text-[12.5px]">
                           {skill.name}
                         </span>
-                        <span className="text-xs font-semibold text-mute">
+                        <span className="shrink-0 text-[11px] font-semibold tabular-nums text-mute sm:text-xs">
                           {skill.level}%
                         </span>
                       </div>
