@@ -186,6 +186,71 @@ const allProjects = {
         ],
       },
     },
+
+    {
+      title: "Luxury Touch",
+      desc: "Premium bilingual (Arabic/English) luxury handbags and shoes e-commerce store serving the UAE and Saudi Arabia. Built with WooCommerce, WoodMart, Elementor Pro, and custom Gutenberg sections.",
+      tags: [
+        "WooCommerce",
+        "WoodMart",
+        "Elementor Pro",
+        "Bilingual",
+        "UAE & KSA",
+        "Custom Sections",
+      ],
+      image: "/assets/luxury-touch.png",
+      link: "https://touch-luxury.com",
+      category: "ecommerce",
+      fullDesc:
+        "Premium bilingual (Arabic & English) luxury fashion e-commerce store specializing in women's handbags and shoes across the UAE and Saudi Arabia. Built using WordPress, WooCommerce, WoodMart, and Elementor Pro, featuring custom-coded homepage sections and dedicated Gutenberg-based inner pages.",
+      caseStudy: {
+        challenge:
+          "The client needed a premium luxury e-commerce experience targeting customers across the UAE and Saudi Arabia. Key requirements included a seamless Arabic/English shopping experience, elegant product presentation, responsive layouts, and a consistent luxury brand identity across the storefront and informational pages.",
+        solution:
+          "Developed a customized WooCommerce storefront using the WoodMart theme and Elementor Pro. Created bespoke homepage sections using custom HTML, CSS, and JavaScript, while building dedicated About Us and Contact Us pages with custom Gutenberg sections. Implemented bilingual functionality with Arabic RTL and English LTR support, ensuring a consistent experience across desktop and mobile devices.",
+        results:
+          "Delivered a customized bilingual luxury e-commerce platform with responsive desktop and mobile experiences, elegant product showcases, and dedicated brand pages. The platform provides a premium shopping experience tailored to customers in the UAE and Saudi Arabia.",
+        techStack: [
+          "WordPress",
+          "WooCommerce",
+          "WoodMart",
+          "Elementor Pro",
+          "Custom HTML/CSS/JS",
+          "Gutenberg",
+          "Arabic/English",
+          "RTL/LTR",
+          "Responsive Design",
+          "SEO Optimization",
+        ],
+      },
+    },
+
+    {
+      title: "The Sun Shop",
+      desc: "WooCommerce e-commerce store for a UAE business with customized shop layout and user experience improvements.",
+      tags: ["WooCommerce", "E-commerce", "UX/UI", "UAE"],
+      image: "/assets/the sun shop.png",
+      link: "https://thesunshop.ae",
+      category: "ecommerce",
+      fullDesc:
+        "E-commerce platform for a UAE retail business specializing in premium products. Required custom shop layouts, advanced filtering, and optimized checkout flow.",
+      caseStudy: {
+        challenge:
+          "Client needed a modern e-commerce solution with custom product filtering, wishlist functionality, and a streamlined checkout process. The site had to compete with major regional retailers.",
+        solution:
+          "Developed custom WooCommerce templates, implemented AJAX-based product filtering, added wishlist functionality, and optimized the checkout flow. Integrated with local shipping providers.",
+        results:
+          "Achieved 90+ Lighthouse score with 50% improvement in page load speed. Increased conversion rate by 25% within the first month of launch.",
+        techStack: [
+          "WooCommerce",
+          "Custom Theme",
+          "AJAX Filtering",
+          "MySQL",
+          "REST API",
+        ],
+      },
+    },
+
     {
       title: "Tmayoz Store",
       desc: "High-converting WooCommerce e-commerce store in Egypt with full custom development. Features urgency engine, smart cross-selling, and WhatsApp checkout.",
@@ -210,31 +275,6 @@ const allProjects = {
           "Custom JavaScript",
           "WhatsApp API",
           "Geolocation API",
-        ],
-      },
-    },
-    {
-      title: "The Sun Shop",
-      desc: "WooCommerce e-commerce store for a UAE business with customized shop layout and user experience improvements.",
-      tags: ["WooCommerce", "E-commerce", "UX/UI", "UAE"],
-      image: "/assets/the sun shop.png",
-      link: "https://thesunshop.ae",
-      category: "ecommerce",
-      fullDesc:
-        "E-commerce platform for a UAE retail business specializing in premium products. Required custom shop layouts, advanced filtering, and optimized checkout flow.",
-      caseStudy: {
-        challenge:
-          "Client needed a modern e-commerce solution with custom product filtering, wishlist functionality, and a streamlined checkout process. The site had to compete with major regional retailers.",
-        solution:
-          "Developed custom WooCommerce templates, implemented AJAX-based product filtering, added wishlist functionality, and optimized the checkout flow. Integrated with local shipping providers.",
-        results:
-          "Achieved 90+ Lighthouse score with 50% improvement in page load speed. Increased conversion rate by 25% within the first month of launch.",
-        techStack: [
-          "WooCommerce",
-          "Custom Theme",
-          "AJAX Filtering",
-          "MySQL",
-          "REST API",
         ],
       },
     },
@@ -333,7 +373,7 @@ const allProjects = {
         "Official Shopify store for Golden Touch, an Egyptian kitchenware and home appliances brand. Built with a fully customized Liquid theme using custom Liquid/HTML/CSS/JS: bespoke homepage sections, product collections, featured offers, product bundles, and fully custom-coded informational pages including About Us, Contact Us, and Store Policies.",
       caseStudy: {
         challenge:
-          "Client needed a premium Egyptian e-commerce store for kitchenware and home appliances with a distinctive brand identity. Key challenges included building a fully customized Shopify storefront, organizing product categories, showcasing promotional offers and bundles, and creating custom informational pages.",
+          "Client needed a premium Egyptian kitchenware and home appliances store with a distinctive brand identity. Key challenges included building a fully customized Shopify storefront, organizing product categories, showcasing promotional offers and bundles, and creating custom informational pages.",
         solution:
           "Developed a fully customized Shopify Liquid theme using custom Liquid, HTML, CSS, and JavaScript. Implemented custom homepage sections, product collections, featured deals, product bundles, new arrivals, bestsellers, customer reviews, and recipe sections. All informational pages, including About Us, Contact Us, and Store Policies, were also fully custom-coded to match the brand's visual identity.",
         results:
