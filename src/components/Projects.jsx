@@ -417,11 +417,9 @@ export default function Projects() {
     const clamped = Math.max(0, Math.min(filtered.length - 1, index));
     const card = track.children[clamped];
     if (!card) return;
-    card.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    const targetLeft =
+      card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+    track.scrollTo({ left: targetLeft, behavior: "smooth" });
     setActiveSlide(clamped);
   };
 
@@ -465,16 +463,15 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section bg-soft-accent relative overflow-hidden"
+      className="section bg-soft-accent relative overflow-x-clip"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-40 h-64 w-64 rounded-full bg-accent/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-20 h-72 w-72 rounded-full bg-accent-strong/10 blur-3xl"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute -left-24 top-40 h-64 w-64 rounded-full bg-accent/15 blur-3xl" />
+        <div className="absolute -right-24 bottom-20 h-72 w-72 rounded-full bg-accent-strong/10 blur-3xl" />
+      </div>
 
       <div className="container-x">
         <div
@@ -568,7 +565,7 @@ export default function Projects() {
             onScroll={handleTrackScroll}
             className={`skills-grid sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 ${
               filtered.length > 1
-                ? "max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+                ? "max-sm:relative max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
                 : "max-sm:grid max-sm:gap-6"
             }`}
           >

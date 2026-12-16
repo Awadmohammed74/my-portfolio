@@ -51,11 +51,9 @@ export default function Services() {
     const clamped = Math.max(0, Math.min(services.length - 1, index));
     const card = track.children[clamped];
     if (!card) return;
-    card.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    const targetLeft =
+      card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+    track.scrollTo({ left: targetLeft, behavior: "smooth" });
     setActiveIndex(clamped);
   };
 
@@ -113,7 +111,7 @@ export default function Services() {
           <div
             ref={trackRef}
             onScroll={handleScroll}
-            className="max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-6"
+            className="max-sm:relative max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-6"
           >
             {services.map((service, i) => {
               const spanClass =
