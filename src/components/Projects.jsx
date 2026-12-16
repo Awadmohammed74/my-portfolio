@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SiWordpress, SiReact, SiShopify } from "react-icons/si";
 import {
   ArrowUpRight,
   BookOpenText,
   Building2,
+  ChevronLeft,
+  ChevronRight,
   ShoppingCart,
   X,
 } from "lucide-react";
@@ -402,10 +404,43 @@ export default function Projects() {
   const [tab, setTab] = useState("wordpress");
   const [sub, setSub] = useState("corporate");
   const [selected, setSelected] = useState(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const trackRef = useRef(null);
 
   const filtered = allProjects[tab].filter((p) =>
     tab === "react" || tab === "shopify" ? true : p.category === sub,
   );
+
+  const scrollToCard = (index) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const clamped = Math.max(0, Math.min(filtered.length - 1, index));
+    const card = track.children[clamped];
+    if (!card) return;
+    card.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+    setActiveSlide(clamped);
+  };
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    Array.from(track.children).forEach((child, idx) => {
+      const childCenter = child.offsetLeft + child.clientWidth / 2;
+      const dist = Math.abs(center - childCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = idx;
+      }
+    });
+    setActiveSlide(closest);
+  };
 
   const wordpressCounts = {
     corporate:
@@ -478,6 +513,7 @@ export default function Projects() {
                 onClick={() => {
                   setTab(t.id);
                   setSub("corporate");
+                  setActiveSlide(0);
                 }}
                 className={`tab flex items-center justify-center gap-1.5 ${tab === t.id ? "is-active" : ""}`}
               >
@@ -510,7 +546,10 @@ export default function Projects() {
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setSub(f.id)}
+                onClick={() => {
+                  setSub(f.id);
+                  setActiveSlide(0);
+                }}
                 className={`tab-sub ${sub === f.id ? "is-active" : ""}`}
               >
                 <f.icon className="h-4 w-4 shrink-0" />
@@ -522,66 +561,127 @@ export default function Projects() {
             ))}
           </div>
         )}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project, i) => (
-            <article
-              key={project.title}
-              data-reveal
-              style={{ transitionDelay: `${(i % 3) * 80}ms` }}
-              className="card group flex flex-col overflow-hidden"
-            >
-              <div className="relative aspect-video overflow-hidden bg-line">
-                <img
-                  src={project.image}
-                  alt={`${project.title} preview`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              </div>
+        <div data-reveal className="mt-12">
+          <div
+            key={`${tab}-${sub}`}
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            className={`skills-grid sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 ${
+              filtered.length > 1
+                ? "max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+                : "max-sm:grid max-sm:gap-6"
+            }`}
+          >
+            {filtered.map((project) => (
+              <article
+                key={project.title}
+                className={`card group flex flex-col overflow-hidden ${
+                  filtered.length > 1
+                    ? "max-sm:w-[85%] max-sm:shrink-0 max-sm:snap-center"
+                    : ""
+                }`}
+              >
+                <div className="relative aspect-video overflow-hidden bg-line">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-lg font-bold text-ink">
-                  {project.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">
-                  {project.desc}
-                </p>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-lg font-bold text-ink">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">
+                    {project.desc}
+                  </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-mist px-2.5 py-1 text-[11px] font-medium text-ink"
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-mist px-2.5 py-1 text-[11px] font-medium text-ink"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-accent-strong"
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      <BookOpenText className="h-4 w-4" /> Case study
+                    </button>
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/vbtn inline-flex items-center gap-1.5 border-b-2 border-accent pb-1 text-xs font-semibold uppercase tracking-wider text-ink transition-colors duration-300 hover:border-accent-strong"
+                    >
+                      Visit
+                      <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-transform duration-300 group-hover/vbtn:translate-x-0.5 group-hover/vbtn:-translate-y-0.5" />
+                    </a>
+                  </div>
                 </div>
+              </article>
+            ))}
+          </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
+          {/* Mobile slider controls */}
+          {filtered.length > 1 && (
+            <div className="mt-5 flex items-center justify-between sm:hidden">
+              <div
+                className="flex items-center gap-1.5"
+                role="tablist"
+                aria-label="Project slides"
+              >
+                {filtered.map((project, i) => (
                   <button
+                    key={project.title}
                     type="button"
-                    onClick={() => setSelected(project)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-accent-strong"
-                  >
-                    <BookOpenText className="h-4 w-4" /> Case study
-                  </button>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/vbtn inline-flex items-center gap-1.5 border-b-2 border-accent pb-1 text-xs font-semibold uppercase tracking-wider text-ink transition-colors duration-300 hover:border-accent-strong"
-                  >
-                    Visit
-                    <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-transform duration-300 group-hover/vbtn:translate-x-0.5 group-hover/vbtn:-translate-y-0.5" />
-                  </a>
-                </div>
+                    role="tab"
+                    aria-selected={activeSlide === i}
+                    aria-label={`Go to ${project.title}`}
+                    onClick={() => scrollToCard(i)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      activeSlide === i
+                        ? "w-6 bg-ink"
+                        : "w-2 bg-line hover:bg-accent-strong/60"
+                    }`}
+                  />
+                ))}
               </div>
-            </article>
-          ))}
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous project"
+                  onClick={() => scrollToCard(activeSlide - 1)}
+                  disabled={activeSlide === 0}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next project"
+                  onClick={() => scrollToCard(activeSlide + 1)}
+                  disabled={activeSlide === filtered.length - 1}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink disabled:opacity-40"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
